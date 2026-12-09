@@ -1,0 +1,3 @@
+# Knowledge and Association Engine 0.7.0
+
+12 editorial illustrative records and 11 manually authored typed relations with explicit analogy limits. Lexical inverted index, one-hop diversified graph retrieval, context budget, automatic/direct/association/off modes, and local synthetic benchmark. Not a verified external corpus, semantic embedding system, or proven novel architecture. Original user data store retained; reference corpus separate. No automatic promotion of AI responses. No cloud synchronization. Compare model answers manually with identical prompts and same model, use independent holdout questions before making performance claims.
