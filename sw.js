@@ -1,6 +1,6 @@
 'use strict';
-const PREFIX='spiral-brain-shell:'+self.registration.scope+':';const CACHE=PREFIX+'0.4.2';
-const ASSETS=['./index.html','./app.js?v=0.4.1','./app.css?v=0.4.1','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const PREFIX='spiral-brain-shell:'+self.registration.scope+':';const CACHE=PREFIX+'0.5.0';
+const ASSETS=['./index.html','./app.js?v=0.5','./app.css?v=0.5','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 const urls=ASSETS.map(p=>new URL(p,self.registration.scope).href);
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(urls)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith(PREFIX)&&n!==CACHE)await caches.delete(n);await self.clients.claim()})()));
