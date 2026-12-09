@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='spiral-brain-lab-shell-0.6.0',BASE=self.registration.scope;
-const urls=['./index.html','./app.js?v=0.6.0','./app.css?v=0.6.0','./manifest.webmanifest','../icon-180.png'].map(p=>new URL(p,BASE).href);
+const CACHE='spiral-brain-lab-shell-0.6.1',BASE=self.registration.scope;
+const urls=['./index.html','./app.js?v=0.6.1','./app.css?v=0.6.1','./manifest.webmanifest','../icon-180.png'].map(p=>new URL(p,BASE).href);
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(urls)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const n of await caches.keys())if(n.startsWith('spiral-brain-lab-shell-')&&n!==CACHE)await caches.delete(n);await self.clients.claim()})()));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET')return;if(r.mode==='navigate'&&u.origin===self.location.origin&&(u.pathname===new URL(BASE).pathname||u.pathname===new URL(urls[0]).pathname)){e.respondWith(fetch(r).then(v=>v.ok?v:Promise.reject(Error('offline'))).catch(()=>caches.open(CACHE).then(c=>c.match(urls[0]))));return}if(urls.includes(u.href)){e.respondWith(caches.open(CACHE).then(c=>c.match(r)).then(v=>v||fetch(r)));return}if(u.origin==='https://cdn.jsdelivr.net'&&r.destination==='script'){e.respondWith((async()=>{const c=await caches.open(CACHE),hit=await c.match(r);if(hit)return hit;const v=await fetch(r);if(v.ok)await c.put(r,v.clone());return v})())}});
